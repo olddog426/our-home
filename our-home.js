@@ -284,5 +284,6 @@ if(!customElements.get('our-home-2'))customElements.define('our-home-2',class ex
  set hass(h){this.h=h;if(this.app)this.app.hass=h;else this.start()}
  connectedCallback(){this.style.display='block';this.start()}
  disconnectedCallback(){this.app?.stop();this.app=null}
+ get ready(){return Promise.resolve(this.app?.plan?.load('ground')).catch(()=>{})}
  getCardSize(){return 12}});
 })();
